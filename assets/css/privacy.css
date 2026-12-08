@@ -1,0 +1,9 @@
+.privacy-banner[hidden]{display:none!important}
+.privacy-banner{position:fixed;bottom:1rem;right:1rem;left:auto;width:min(29rem,calc(100% - 2rem));box-sizing:border-box;z-index:9999;background:#fff;color:#202823;border:1px solid #b9c4bb;border-radius:12px;padding:1.25rem;box-shadow:0 8px 32px #0002;font:inherit}
+.privacy-banner h2{font-size:1.15rem;margin:0 0 .5rem}
+.privacy-banner p{font-size:.95rem;line-height:1.5;margin:0 0 1rem}
+.privacy-banner a{text-decoration:underline;color:inherit}
+.privacy-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.privacy-actions button{flex:1 1 8rem;padding:.65rem;border:1px solid #34483b;border-radius:6px;background:#fff;color:#24352a;font:inherit;cursor:pointer}
+.privacy-actions button:hover{background:#e6ece7}
+#privacy-settings{border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
