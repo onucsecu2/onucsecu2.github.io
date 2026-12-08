@@ -34,8 +34,7 @@
   panel.addEventListener("click", event => {
     const next = event.target.dataset.choice;
     if (!["granted","denied"].includes(next)) return;
-    let persisted = false;
-    try { localStorage.setItem(key, JSON.stringify({value:next,expires:Date.now()+180*86400000})); persisted = true; } catch {}
+    try { localStorage.setItem(key, JSON.stringify({value:next,expires:Date.now()+180*86400000})); } catch { try { localStorage.removeItem(key); } catch {} }
     choice = next;
     panel.hidden = true;
     settings.focus();
