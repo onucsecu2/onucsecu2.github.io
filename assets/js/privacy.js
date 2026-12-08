@@ -16,7 +16,8 @@
   const prior = saved && (saved.value === "denied" || saved.value === "off")
     ? "off" : saved && saved.expires > Date.now() && modes.includes(saved.value)
       ? saved.value : null;
-  const choice = gpc || !storageAvailable ? "off" : prior || "basic";
+  const temporaryOff = new URL(location.href).searchParams.get("analytics") === "off";
+  const choice = gpc || !storageAvailable || temporaryOff ? "off" : prior || "basic";
   let loaded = false;
   function clearCookies() {
     for (const name of ["_clck", "_clsk"]) {
@@ -104,11 +105,14 @@
       if (loaded) signal(next);
       clearCookies();
     }
-    if (next !== choice) location.reload();
+    if (temporaryOff) {
+      const url = new URL(location.href);
+      url.searchParams.delete("analytics");
+      location.replace(url.href);
+    } else if (next !== choice) location.reload();
     else { panel.hidden = true; settings.focus(); }
   });
-  const temporaryOff = new URL(location.href).searchParams.get("analytics") === "off";
-  if (temporaryOff || choice !== "granted") clearCookies();
+  if (choice !== "granted") clearCookies();
   if (!temporaryOff && choice !== "off") start(choice);
   if (!prior && !gpc && storageAvailable && !temporaryOff) panel.hidden = false;
   window.addEventListener("storage", event => {
